@@ -58,6 +58,12 @@ Four pieces, all symlinked into place by `install.sh` (never copied):
     the end of the fork's `_LOAD_FILAMENT_FEED`) and opens the spool picker,
     via `panel.pick_filament()` if the panel is showing, else
     `show_panel("indx", extra=tool)` -> `Panel.set_extra`.
+  - `screen.process_update`: on a `save_variables` / `TOOL_POSITIONS`
+    change, `LaneSync` writes each tool to Moonraker DB `lane_data`, key
+    `T<n>` (Mainsail's key and fields, read by OrcaSlicer's filament sync).
+    Only changed entries are posted; every reconnect rewrites them all.
+    It lives here, not in the panel, because KlipperScreen only sends updates
+    to the panel that is on screen.
 - `klipperscreen/indx_menu.conf` -> `printer_data/config/indx_menu.conf`,
   included from `KlipperScreen.conf`. Holds only the two INDX menu entries
   (`__main`, `__print`); the rest is comments.

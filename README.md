@@ -30,6 +30,12 @@ and navigation are a preview shell; your KlipperScreen theme may look different.
 - **Temperature.** One tap opens the stock Temperature panel, and Back returns
   you to INDX.
 - **During a print** the panel is view only. Actions come back while paused.
+- **OrcaSlicer filament sync.** Each tool's material, colour and Spoolman
+  temperatures are kept current in Moonraker's `lane_data` database, which
+  OrcaSlicer's Moonraker filament sync reads. It uses the same `T<n>` entries
+  Mainsail's Change Spool dialog writes, but also covers spools set on the
+  screen or by macro, and hand-set material and colour. This runs whenever
+  KlipperScreen is running, whichever page it is on.
 
 There are no confirmation dialogs, so a tap does what it says. That was a
 deliberate choice, but worth knowing before you tap Unload on the wrong tile.
